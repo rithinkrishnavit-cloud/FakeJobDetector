@@ -3,9 +3,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fake Job Detector | Profile</title>
 
-    <link rel="stylesheet" href="{% static 'detector/result.css' %}" />
+    <link rel="stylesheet" href="{% static 'detector/result.css' %}?v=20260403" />
 
     <link
       href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@300;400;500;600;700&display=swap"
@@ -17,15 +18,13 @@
     <div class="dashboard">
       <header class="navbar">
         <div class="logo">Fake Job Detector</div>
-        <div>
+        <div class="nav-actions">
           <a href="{% url 'home' %}">
             <button class="nav-btn">Home</button>
           </a>
-          &nbsp;
           <a href="{% url 'profile' %}">
             <button class="nav-btn">Profile</button>
           </a>
-          &nbsp;
           <a href="{% url 'logout' %}">
             <button class="nav-btn">Logout</button>
           </a>

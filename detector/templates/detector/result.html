@@ -3,52 +3,27 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fake Job Detector | Result</title>
 
-    <link rel="stylesheet" href="{% static 'detector/result.css' %}" />
+    <link rel="stylesheet" href="{% static 'detector/result.css' %}?v=20260403" />
 
     <link
       href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <style>
-    .result-actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .result-actions .result-btn {
-      padding: 14px 35px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      background: rgba(255, 255, 255, 0.08);
-      color: white;
-      font-weight: 500;
-      cursor: pointer;
-      transition: 0.25s;
-    }
-    .result-actions .result-btn:hover {
-      background: white;
-      color: black;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-    }
-  </style>
   <body class="result-page">
     <div class="dashboard">
       <header class="navbar">
         <div class="logo">Fake Job Detector</div>
-        <div>
+        <div class="nav-actions">
           <a href="{% url 'home' %}">
             <button class="nav-btn">Home</button>
           </a>
-          &nbsp;
           <a href="{% url 'profile' %}">
             <button class="nav-btn">Profile</button>
           </a>
-          &nbsp;
           <a href="{% url 'logout' %}">
             <button class="nav-btn">Logout</button>
           </a>

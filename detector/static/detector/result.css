@@ -8,13 +8,13 @@
 body {
   min-height: 100vh;
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
 
   display: flex;
   flex-direction: column;
   align-items: center;
 
-  padding: 35px;
+  padding: clamp(20px, 3vw, 35px);
   color: white;
 }
 
@@ -54,19 +54,28 @@ body::after {
 }
 
 .dashboard {
-  width: 90%;
+  width: min(100%, 1280px);
 }
 
 .navbar {
-  width: 90%;
+  width: 100%;
   margin: auto;
-  margin-bottom: 50px;
+  margin-bottom: 32px;
 
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
 
   padding: 15px 5px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .logo {
@@ -94,10 +103,10 @@ body::after {
 
 .result-box {
   margin: 20px auto 0;
-  width: 90%;
+  width: 100%;
 
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
 
   animation: fadeUp 1s ease;
@@ -146,12 +155,12 @@ body::after {
 }
 
 .result-page .info-card {
-  height: 300px;
+  min-height: 300px;
 }
 
 /* Profile page: keep the first card (Profile info) at a fixed height */
-.dashboard .result-box > .info-card:first-child {
-  height: 240px;
+.profile-page .dashboard .result-box > .info-card:first-child {
+  min-height: 240px;
 }
 
 /* Profile page: slightly wider bookmarks card without breaking layout */
@@ -166,6 +175,8 @@ body::after {
   align-items: center;
   gap: 12px;
   width: 100%;
+  padding: 14px 16px;
+  border-radius: 18px;
   cursor: default;
   transition: 0.25s;
 }
@@ -191,12 +202,17 @@ body::after {
   gap: 8px;
 }
 
+.profile-page .bookmark-actions form {
+  margin: 0;
+}
+
 .profile-page .bookmark-text-btn {
   background: transparent;
   border: none;
   color: inherit;
   font: inherit;
   text-align: left;
+  line-height: 1.45;
   width: 100%;
   cursor: pointer;
   padding: 0;
@@ -368,6 +384,31 @@ ul li {
   text-align: center;
 }
 
+.result-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.result-btn {
+  padding: 14px 35px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.result-btn:hover {
+  background: white;
+  color: black;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
 .result-caption {
   margin-top: 40px;
   text-align: center;
@@ -380,7 +421,7 @@ ul li {
 }
 
 .suggestions {
-  width: 90%;
+  width: 100%;
   margin: 45px auto 0;
   animation: fadeUp 1s ease;
   display: flex;
@@ -402,7 +443,7 @@ ul li {
 }
 
 .manual-search {
-  width: 90%;
+  width: 100%;
   margin: 45px auto 0;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.08);
@@ -607,12 +648,8 @@ ul li {
 
 /* ✅ Responsive */
 @media (max-width: 1440px) {
-  .result-box {
-    margin-top: 110px;
-  }
-
   .circle-box {
-    --size: 230px;
+    --size: 228px;
   }
 
   .circle-box span {
@@ -621,14 +658,6 @@ ul li {
 }
 
 @media (max-width: 1024px) {
-  body {
-    padding: 30px;
-  }
-
-  .navbar {
-    margin-bottom: 40px;
-  }
-
   .logo {
     font-size: 17px;
   }
@@ -639,12 +668,11 @@ ul li {
   }
 
   .result-box {
-    gap: 20px;
-    margin-top: 100px;
+    gap: 22px;
   }
 
   .circle-box {
-    --size: 210px;
+    --size: 212px;
   }
 
   .circle-box span {
@@ -652,7 +680,7 @@ ul li {
   }
 
   .status-message {
-    font-size: 12px;
+    font-size: 18px;
   }
 
   .info-card h3 {
@@ -688,13 +716,13 @@ ul li {
 }
 
 @media (max-width: 768px) {
-  body {
-    padding: 26px;
+  .navbar {
+    margin-bottom: 28px;
   }
 
   .result-box {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 90px;
+    gap: 20px;
   }
 
   .result-page .result-box {
@@ -711,6 +739,11 @@ ul li {
 
   .info-card {
     height: auto;
+  }
+
+  .profile-page .dashboard .result-box > .info-card:first-child,
+  .result-page .info-card {
+    min-height: 0;
   }
 
   .circle-box {
@@ -757,14 +790,20 @@ ul li {
   }
 }
 
-@media (max-width: 425px) {
+@media (max-width: 480px) {
   body {
-    padding: 20px;
+    padding: 18px;
   }
 
   .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .nav-actions {
     width: 100%;
-    margin-bottom: 30px;
+    justify-content: flex-start;
   }
 
   .logo {
@@ -777,12 +816,16 @@ ul li {
   }
 
   .result-box {
-    margin-top: 70px;
+    grid-template-columns: 1fr;
     gap: 16px;
   }
 
+  .profile-page .result-box {
+    grid-template-columns: 1fr;
+  }
+
   .circle-box {
-    --size: 178px;
+    --size: 176px;
   }
 
   .circle-box span {
@@ -790,7 +833,7 @@ ul li {
   }
 
   .status-message {
-    font-size: 11px;
+    font-size: 15px;
   }
 
   .info-card h3 {
@@ -805,6 +848,7 @@ ul li {
   .check-btn {
     padding: 11px 26px;
     font-size: 12px;
+    width: 100%;
   }
 
   .result-caption {
@@ -819,6 +863,55 @@ ul li {
     font-size: 12px;
   }
 
+  .manual-form,
+  .job-actions {
+    flex-direction: column;
+  }
+
+  .manual-input {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+
+  .manual-btn,
+  .job-btn {
+    width: 100%;
+  }
+
+  .result-actions {
+    width: 100%;
+  }
+
+  .result-actions form,
+  .result-actions a {
+    width: 100%;
+  }
+
+  .result-btn {
+    width: 100%;
+  }
+
+  .profile-page .bookmark-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .profile-page .bookmark-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .profile-page .mini-circle {
+    --size: 72px;
+    --ring: 7px;
+    --inner-gap: 6px;
+  }
+
+  .profile-page .mini-circle span {
+    font-size: 16px;
+  }
+
   .job-title {
     font-size: 15px;
   }
@@ -826,7 +919,7 @@ ul li {
 
 @media (max-width: 375px) {
   body {
-    padding: 18px;
+    padding: 16px;
   }
 
   .nav-btn {
@@ -834,7 +927,7 @@ ul li {
   }
 
   .circle-box {
-    --size: 168px;
+    --size: 158px;
   }
 
   .circle-box span {
@@ -862,51 +955,8 @@ ul li {
     max-width: 100%;
   }
 
-  .job-title {
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 320px) {
-  body {
-    padding: 16px;
-  }
-
-  .circle-box {
-    --size: 160px;
-  }
-
-  .circle-box span {
-    font-size: 28px;
-  }
-
-  .status-message {
-    font-size: 10px;
-  }
-
-  .info-card h3 {
-    font-size: 17px;
-  }
-
-  ul li,
-  .info-card p {
-    font-size: 10px;
-  }
-
-  .check-btn {
-    font-size: 12px;
-  }
-
-  .result-caption {
-    font-size: 9.5px;
-  }
-
-  .suggestions h3 {
-    font-size: 17px;
-  }
-
-  .manual-question {
-    font-size: 11px;
+  .profile-page .mini-circle {
+    --size: 68px;
   }
 
   .job-title {

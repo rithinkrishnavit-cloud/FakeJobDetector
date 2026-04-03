@@ -9,13 +9,13 @@
 body {
   min-height: 100vh;
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
 
   display: flex;
   flex-direction: column;
   align-items: center;
 
-  padding: 35px;
+  padding: clamp(20px, 3vw, 35px);
   color: white;
 }
 
@@ -46,14 +46,22 @@ body::after {
 
 /* ✅ Navbar */
 .navbar {
-  width: 90%;
-  
+  width: min(100%, 1180px);
 
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
 
   padding: 15px 5px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .logo {
@@ -82,9 +90,9 @@ body::after {
 
 /* ✅ Hero Center */
 .hero {
-  margin-top: 90px;
+  margin-top: clamp(56px, 8vw, 90px);
   text-align: center;
-  max-width: 850px;
+  width: min(100%, 850px);
 
   animation: fadeUp 1s ease;
 }
@@ -113,7 +121,7 @@ body::after {
 /* ✅ Prompt Glass Box */
 .prompt-box {
   margin-top: 45px;
-  width: 800px;
+  width: min(100%, 800px);
   display: flex;
   align-items: center;
   gap: 15px;
@@ -133,6 +141,7 @@ body::after {
 /* ✅ Textarea */
 textarea {
   flex: 1;
+  min-width: 0;
   height: 80px;
 
   border: none;
@@ -154,6 +163,7 @@ textarea::placeholder {
 .prompt-box button {
   width: 55px;
   height: 70px;
+  flex-shrink: 0;
 
   border-radius: 16px;
   border: none;
@@ -193,18 +203,14 @@ textarea::placeholder {
 
 /* ✅ Responsive */
 @media (max-width: 1440px) {
-  .prompt-box {
-    width: 760px;
-  }
-
   .hero h1 {
     font-size: 48px;
   }
 }
 
 @media (max-width: 1024px) {
-  body {
-    padding: 30px;
+  .navbar {
+    width: 100%;
   }
 
   .logo {
@@ -224,10 +230,6 @@ textarea::placeholder {
     font-size: 14px;
   }
 
-  .prompt-box {
-    width: 680px;
-  }
-
   textarea {
     font-size: 14px;
   }
@@ -238,12 +240,8 @@ textarea::placeholder {
 }
 
 @media (max-width: 768px) {
-  body {
-    padding: 26px;
-  }
-
   .hero {
-    margin-top: 70px;
+    margin-top: 48px;
   }
 
   .hero h1 {
@@ -276,9 +274,19 @@ textarea::placeholder {
   }
 }
 
-@media (max-width: 425px) {
+@media (max-width: 480px) {
   body {
-    padding: 20px;
+    padding: 18px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-actions {
+    width: 100%;
+    justify-content: flex-start;
   }
 
   .logo {
@@ -291,31 +299,32 @@ textarea::placeholder {
   }
 
   .hero {
-    margin-top: 55px;
+    margin-top: 36px;
   }
 
   .hero h1 {
-    font-size: 30px;
+    font-size: 32px;
   }
 
   .subtitle {
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   .prompt-box {
     flex-direction: column;
     align-items: stretch;
     padding: 14px;
+    border-radius: 18px;
   }
 
   textarea {
-    height: 70px;
+    height: 84px;
     font-size: 12px;
   }
 
   .prompt-box button {
     width: 100%;
-    height: 42px;
+    height: 46px;
     font-size: 16px;
   }
 
@@ -325,6 +334,10 @@ textarea::placeholder {
 }
 
 @media (max-width: 375px) {
+  body {
+    padding: 16px;
+  }
+
   .logo {
     font-size: 15px;
   }
@@ -334,7 +347,7 @@ textarea::placeholder {
   }
 
   .subtitle {
-    font-size: 11px;
+    font-size: 11.5px;
   }
 
   textarea {
@@ -344,39 +357,22 @@ textarea::placeholder {
   .prompt-box button {
     font-size: 15px;
   }
-}
-
-@media (max-width: 320px) {
-  body {
-    padding: 16px;
-  }
 
   .nav-btn {
+    padding: 8px 12px;
     font-size: 11px;
-  }
-
-  .hero h1 {
-    font-size: 26px;
-  }
-
-  .subtitle {
-    font-size: 10px;
   }
 
   .prompt-box {
     padding: 12px;
+    gap: 12px;
   }
 
   textarea {
-    height: 60px;
-    font-size: 11px;
-  }
-
-  .prompt-box button {
-    font-size: 14px;
+    height: 74px;
   }
 
   .hint {
-    font-size: 10px;
+    font-size: 10.5px;
   }
 }
