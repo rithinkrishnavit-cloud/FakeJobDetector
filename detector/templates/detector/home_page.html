@@ -1,0 +1,92 @@
+﻿{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fake Job Detector</title>
+
+    <link rel="stylesheet" href="{% static 'detector/home_page.css' %}" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="logo">Fake Job Detector</div>
+      <div>
+        <a href="{% url 'profile' %}">
+          <button class="nav-btn">Profile</button>
+        </a>
+        &nbsp;
+        <a href="{% url 'logout' %}">
+          <button class="nav-btn">Logout</button>
+        </a>
+      </div>
+    </header>
+
+    <main class="hero">
+      <p class="subtitle">
+        Welcome {{ request.user.first_name }}<br />
+        Paste any job post below to check if it is Real or Fake instantly.
+      </p>
+      <h1>
+        Detect something <span>Fake</span><br />
+        Stay Safe Online.
+      </h1>
+      <form method="POST" action="{% url 'result' %}">
+        {% csrf_token %}
+
+        <div class="prompt-box">
+          <textarea
+            id="job-post"
+            name="job_post"
+            placeholder="Paste job post here..."
+            required
+          ></textarea>
+
+          <button type="submit">&rarr;</button>
+        </div>
+      </form>
+
+      <p class="hint">Never pay fees &bull; Beware of urgent offers &bull; Stay alert</p>
+    </main>
+    <script>
+      (function () {
+        const textarea = document.getElementById("job-post");
+        if (!textarea) return;
+
+        const state = {
+          baseHeight: 0,
+          maxHeight: 0,
+        };
+
+        const configureHeights = () => {
+          textarea.style.height = "";
+          textarea.style.overflowY = "hidden";
+          state.baseHeight = parseFloat(getComputedStyle(textarea).height) || 0;
+          state.maxHeight = state.baseHeight * 1.5;
+        };
+
+        const adjustHeight = () => {
+          if (!state.baseHeight) configureHeights();
+          textarea.style.height = "auto";
+          const target = Math.min(textarea.scrollHeight, state.maxHeight);
+          textarea.style.height = `${target}px`;
+          textarea.style.overflowY = textarea.scrollHeight > state.maxHeight ? "auto" : "hidden";
+        };
+
+        configureHeights();
+        adjustHeight();
+        textarea.addEventListener("input", adjustHeight);
+        window.addEventListener("resize", () => {
+          configureHeights();
+          adjustHeight();
+        });
+      })();
+    </script>
+  </body>
+</html>
+

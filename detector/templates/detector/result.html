@@ -1,0 +1,206 @@
+﻿{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fake Job Detector | Result</title>
+
+    <link rel="stylesheet" href="{% static 'detector/result.css' %}" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <style>
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .result-actions .result-btn {
+      padding: 14px 35px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .result-actions .result-btn:hover {
+      background: white;
+      color: black;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+  </style>
+  <body class="result-page">
+    <div class="dashboard">
+      <header class="navbar">
+        <div class="logo">Fake Job Detector</div>
+        <div>
+          <a href="{% url 'home' %}">
+            <button class="nav-btn">Home</button>
+          </a>
+          &nbsp;
+          <a href="{% url 'profile' %}">
+            <button class="nav-btn">Profile</button>
+          </a>
+          &nbsp;
+          <a href="{% url 'logout' %}">
+            <button class="nav-btn">Logout</button>
+          </a>
+        </div>
+      </header>
+
+      <div class="result-box">
+        <div class="result-top">
+          <div class="result-score">
+            <div class="gauge-wrap">
+              <div
+                class="circle-box status-{{ result|lower }}"
+                style="--score: {{ risk_score }};"
+              >
+                <span>{{ risk_score }}</span>
+              </div>
+              <p class="status-message">
+                {% if risk_score >= 75 %}
+                  Fake (High Risk!)
+                {% elif risk_score >= 45 %}
+                  Suspicious (Check carefully!)
+                {% else %}
+                  Real (Looks safe!)
+                {% endif %}
+              </p>
+            </div>
+          </div>
+
+          <div class="result-info">
+            <div class="info-card top-reasons-box">
+              <h3>Top Reasons</h3>
+              <ul>
+                {% for r in reasons %}
+                <li>{{ r }}</li>
+                {% empty %}
+                <li>No suspicious patterns detected &#10003;</li>
+                {% endfor %}
+              </ul>
+            </div>
+
+            <div class="info-card company-details-box">
+              <h3>Company Details</h3>
+              <p><b>Company:</b> {{ details.company }}</p>
+              <p><b>Email:</b> {{ details.email }}</p>
+              <p><b>Phone:</b> {{ details.phone }}</p>
+              <p><b>Website:</b> {{ details.website }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-bottom">
+          <div class="result-actions">
+            <form method="POST" action="{% url 'bookmark' %}">
+              {% csrf_token %}
+              <input type="hidden" name="job_text" value="{{ job_text }}" />
+              <button class="result-btn" type="submit">Save Job</button>
+            </form>
+            <a href="{% url 'home' %}">
+              <button class="result-btn" type="button">Check Another Job</button>
+            </a>
+          </div>
+
+          <p class="result-caption">
+            This prediction is generated using Machine Learning and pattern
+            analysis. The risk score is only an estimate and may not be perfectly
+            accurate. Please personally verify job details before making any
+            decision.
+          </p>
+        </div>
+      </div>
+
+      {% if jobs %}
+      <div class="suggestions">
+        <h3>Similar Job Openings</h3>
+        <div class="job-grid">
+          {% for job in jobs %}
+          <div class="job-card">
+            <div class="job-company">{{ job.company }}</div>
+            <div class="job-title">{{ job.title }}</div>
+            <div class="job-location">{{ job.location }}</div>
+            {% if job.salary_min or job.salary_max %}
+            <div class="job-salary">
+              {% if job.salary_min and job.salary_max %}
+                ₹{{ job.salary_min|floatformat:0 }} - ₹{{ job.salary_max|floatformat:0 }}
+              {% elif job.salary_min %}
+                From ₹{{ job.salary_min|floatformat:0 }}
+              {% else %}
+                Up to ₹{{ job.salary_max|floatformat:0 }}
+              {% endif %}
+            </div>
+            {% endif %}
+            <div class="job-actions">
+              <a class="job-btn primary" href="{{ job.url }}" target="_blank" rel="noopener">View Job</a>
+              {% if job.description %}
+              <button type="button" class="job-btn ghost desc-toggle" aria-expanded="false">View Description</button>
+              {% endif %}
+            </div>
+            <form method="POST" action="{% url 'result' %}" class="job-check-form">
+              {% csrf_token %}
+              <textarea name="job_post" class="job-hidden-field">{{ job.title }}{% if job.description %}
+
+{{ job.description }}{% endif %}</textarea>
+              <button type="submit" class="job-btn secondary">Check Job</button>
+            </form>
+            {% if job.description %}
+            <div class="job-description" aria-hidden="true">
+              <div class="job-description-inner">
+                {{ job.description|linebreaksbr }}
+              </div>
+            </div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+      <div class="manual-search">
+        <p class="manual-question">Which type of job you looking?</p>
+        <form method="POST" action="{% url 'manual_job_search' %}" class="manual-form">
+          {% csrf_token %}
+          <input
+            type="text"
+            name="search_query"
+            value="{{ manual_query }}"
+            placeholder="Enter keywords"
+            class="manual-input"
+          />
+          <button type="submit" class="manual-btn">Search</button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+    <script>
+      (function () {
+        var buttons = document.querySelectorAll(".desc-toggle");
+        if (!buttons.length) return;
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var card = btn.closest(".job-card");
+            if (!card) return;
+            var panel = card.querySelector(".job-description");
+            if (!panel) return;
+
+            var isOpen = panel.classList.contains("is-open");
+            panel.classList.toggle("is-open");
+            panel.setAttribute("aria-hidden", isOpen ? "true" : "false");
+            btn.textContent = isOpen ? "View Description" : "Hide Description";
+            btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

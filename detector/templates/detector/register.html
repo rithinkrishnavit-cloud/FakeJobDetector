@@ -1,0 +1,86 @@
+﻿{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+
+    <link rel="stylesheet" href="{% static 'detector/register.css' %}?v=200" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <div class="left-panel">
+        <div class="left-text">
+          <p class="small">Join Secure AI Platform</p>
+
+          <h2>Create your account and protect yourself from fake job scams.</h2>
+
+          <p class="desc">
+            Register now to check suspicious job posts instantly and stay safe
+            from fraud recruiters online.
+          </p>
+
+          <p class="features">
+            Scam Detection &bull; Secure Access &bull; Smart AI Filter
+          </p>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="form-header">
+          <h1>Create account</h1>
+          <p>Enter your details</p>
+        </div>
+
+        <form method="post">
+          {% csrf_token %}
+
+          <label>Name</label>
+          <input name="name" type="text" placeholder="Your name" required />
+
+          <label>Email</label>
+          <input
+            name="email"
+            type="email"
+            placeholder="name@email.com"
+            required
+          />
+
+          <label>Password</label>
+          <input
+            name="password"
+            type="password"
+            placeholder="********"
+            required
+          />
+
+          {% if messages %} {% for message in messages %}
+          <p class="error-text">{{ message }}</p>
+          {% endfor %} {% endif %}
+
+          <button type="submit">Register</button>
+        </form>
+
+        <div class="divider">or continue with</div>
+
+        <div class="social">
+          <div>G</div>
+          <div>f</div>
+        </div>
+
+        <p class="login-link">
+          Already have an account?
+          <a href="{% url 'login' %}">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
+

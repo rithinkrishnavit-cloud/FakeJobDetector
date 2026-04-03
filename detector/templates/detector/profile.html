@@ -1,0 +1,86 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fake Job Detector | Profile</title>
+
+    <link rel="stylesheet" href="{% static 'detector/result.css' %}" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="profile-page">
+    <div class="dashboard">
+      <header class="navbar">
+        <div class="logo">Fake Job Detector</div>
+        <div>
+          <a href="{% url 'home' %}">
+            <button class="nav-btn">Home</button>
+          </a>
+          &nbsp;
+          <a href="{% url 'profile' %}">
+            <button class="nav-btn">Profile</button>
+          </a>
+          &nbsp;
+          <a href="{% url 'logout' %}">
+            <button class="nav-btn">Logout</button>
+          </a>
+        </div>
+      </header>
+
+      <div class="result-box">
+        <div class="info-card">
+          <h3>Profile</h3>
+          <p><b>Name:</b> {{ request.user.first_name|default:request.user.username }}</p>
+          <p><b>Email:</b> {{ request.user.email }}</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Bookmarked Jobs</h3>
+          <ul style="list-style: none; padding-left: 0; margin: 0;">
+            {% for item in bookmarks %}
+            <li>
+              <div class="nav-btn bookmark-item">
+                <div class="circle-box mini-circle {% if item.latest_score >= 75 %}status-fake{% elif item.latest_score >= 45 %}status-suspicious{% endif %}" style="--score: {{ item.latest_score|default:0 }};">
+                  <span>{{ item.latest_score|default:0 }}</span>
+                </div>
+                <div class="bookmark-main">
+                  <form method="POST" action="{% url 'recheck_bookmark' item.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="bookmark-text-btn">
+                      {{ item.job_text|truncatechars:90 }}
+                    </button>
+                  </form>
+                </div>
+                <div class="bookmark-actions">
+                  <form method="POST" action="{% url 'delete_bookmark' item.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="delete-btn">Delete</button>
+                  </form>
+                </div>
+              </div>
+            </li>
+            {% empty %}
+            <li>No bookmarks saved yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Job Check History</h3>
+          <ul>
+            {% for item in history %}
+            <li>{{ item.result }} - {{ item.risk_score }} - {{ item.created_at|date:"M d, Y H:i" }}</li>
+            {% empty %}
+            <li>No history yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
